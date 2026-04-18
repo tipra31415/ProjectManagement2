@@ -1,0 +1,29 @@
+<div class="container mt-4">
+
+  <h2 class="text-center mb-4">Search Product</h2>
+
+  <div class="d-flex justify-content-center mb-3">
+    <input type="text" class="form-control w-50 me-2" [(ngModel)]="searchText" (input)="onInputChange()" placeholder="Enter your name" />
+
+    <button class="btn btn-primary" (click)="search()">Search</button>
+  </div>
+
+  <table class="table table-bordered table-striped text-center shadow">
+    <thead class="table-dark">
+      <tr>
+        <th>Product ID</th>
+        <th>Product Name</th>
+        <th>Price</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let p of filteredProducts">
+        <td>{{p.pid}}</td>
+        <td>{{p.pname}}</td>
+        <td>{{p.price | currency:'INR'}}</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
